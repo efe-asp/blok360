@@ -18,7 +18,15 @@ import { Button } from "@/components/ui/button";
 import { updateItem } from "@/services/api";
 import { calendarDays, dateLabel, money } from "@/services/apartment-demo";
 import { useApartment } from "./context";
-import { Panel, NumberValue, AnimatedBar, AnimatedFill, COUNT_DURATION } from "./animation";
+import {
+  Panel,
+  CountUpNumber,
+  Entrance,
+  EntranceGroup,
+  AnimatedBar,
+  AnimatedFill,
+  COUNT_DURATION,
+} from "./animation";
 export function TaskList({ full = false }: { full?: boolean }) {
   const s = useApartment();
   const completed = s.data.tasks.filter((t) => t.done).length;
@@ -27,12 +35,12 @@ export function TaskList({ full = false }: { full?: boolean }) {
       <div className="card-heading">
         <h3>Yönetici Yapılacaklar</h3>
         <span className="badge">
-          <NumberValue value={completed} />/<NumberValue value={s.data.tasks.length} />
+          <CountUpNumber value={completed} />/<CountUpNumber value={s.data.tasks.length} />
         </span>
       </div>
-      <div className="task-list">
+      <EntranceGroup className="task-list" list>
         {s.data.tasks.map((t) => (
-          <div className={`task-row ${t.done ? "task-done" : ""}`} key={t.id}>
+          <Entrance className={`task-row ${t.done ? "task-done" : ""}`} key={t.id}>
             <span className="task-icon">
               <Clock />
             </span>
@@ -69,9 +77,9 @@ export function TaskList({ full = false }: { full?: boolean }) {
                 <ArrowUpRight />
               </Button>
             )}
-          </div>
+          </Entrance>
         ))}
-      </div>
+      </EntranceGroup>
       <Button
         variant="nav"
         className="add-task"
@@ -216,13 +224,13 @@ function Operations() {
                         <Building2 />
                       </span>
                       <span>
-                        Daire {a.number}
+                        Daire <CountUpNumber value={a.number} />
                         <small>
                           {s.data.residents.find((r) => r.apartmentId === a.id)?.fullName}
                         </small>
                       </span>
                       <strong className="b-row-value">
-                        <NumberValue value={a.debt} money />
+                        <CountUpNumber value={a.debt} money />
                       </strong>
                     </Button>
                   ))
@@ -234,7 +242,7 @@ function Operations() {
                         <div className="b-simple-row" key={t.id}>
                           <span>{t.title}</span>
                           <strong>
-                            <NumberValue value={t.amount} money />
+                            <CountUpNumber value={t.amount} money />
                           </strong>
                         </div>
                       ))
@@ -288,7 +296,7 @@ export function Overview() {
   const preference = useReducedMotion();
   return (
     <>
-      <div className="page-title b-welcome">
+      <Entrance className="page-title b-welcome">
         <div>
           <p className="b-eyebrow">
             <span className="b-live-dot" /> YÖNETİM PANELİ
@@ -304,8 +312,8 @@ export function Overview() {
           </span>{" "}
           Hızlı İşlem
         </Button>
-      </div>
-      <div className="b-overview">
+      </Entrance>
+      <Entrance className="b-overview">
         <div className="b-progress-pair">
           {[
             { title: "Aidat Tahsilatı", value: d.collectionPercent, type: "dark" },
@@ -315,7 +323,7 @@ export function Overview() {
               <div className="b-progress-caption">
                 <span>{p.title}</span>
                 <strong>
-                  <NumberValue value={p.value} percent />
+                  <CountUpNumber value={p.value} percent />
                 </strong>
               </div>
               <div className="b-progress-track">
@@ -332,7 +340,7 @@ export function Overview() {
           ].map((metric) => (
             <div key={metric.title}>
               <div className="big-number">
-                <NumberValue value={metric.value} money={metric.money ?? false} />
+                <CountUpNumber value={metric.value} money={metric.money ?? false} />
               </div>
               <p className="metric-label">
                 <metric.icon />
@@ -341,7 +349,7 @@ export function Overview() {
             </div>
           ))}
         </div>
-      </div>
+      </Entrance>
       <div className="dashboard-grid b-kpis">
         <Panel className="kpi-card" index={0}>
           <div className="card-heading">
@@ -349,9 +357,12 @@ export function Overview() {
             <ArrowUpRight size={15} />
           </div>
           <div className="b-kpi-value">
-            <NumberValue value={month === "Bu Ay" ? d.cashBalance : d.previousCashBalance} money />
+            <CountUpNumber
+              value={month === "Bu Ay" ? d.cashBalance : d.previousCashBalance}
+              money
+            />
             <span className="badge">
-              +<NumberValue value={d.balanceChange} />%
+              +<CountUpNumber value={d.balanceChange} />%
             </span>
           </div>
           <p className="subtitle">Güncel bakiye · {month.toLocaleLowerCase("tr-TR")}</p>
@@ -377,14 +388,14 @@ export function Overview() {
             <Wallet size={15} />
           </div>
           <div className="b-kpi-value">
-            <NumberValue value={d.monthlyCollection} money />
+            <CountUpNumber value={d.monthlyCollection} money />
             <span className="badge">
-              <NumberValue value={d.paidApartmentCount} />/<NumberValue value={d.apartmentCount} />{" "}
-              daire
+              <CountUpNumber value={d.paidApartmentCount} />/
+              <CountUpNumber value={d.apartmentCount} /> daire
             </span>
           </div>
           <p className="subtitle">
-            <NumberValue value={d.monthlyDue} money /> aylık aidat
+            <CountUpNumber value={d.monthlyDue} money /> aylık aidat
           </p>
           <div className="b-collection-chart">
             {d.weeklyCollection.map((height, i) => (
@@ -422,7 +433,7 @@ export function Overview() {
             </svg>
             <div>
               <strong>
-                <NumberValue value={resolved} /> / <NumberValue value={total} />
+                <CountUpNumber value={resolved} /> / <CountUpNumber value={total} />
               </strong>
               <small>Talep</small>
             </div>
@@ -439,7 +450,7 @@ export function Overview() {
             <span>
               {selected}
               <small className="badge">
-                <NumberValue value={total - resolved} /> bekliyor
+                <CountUpNumber value={total - resolved} /> bekliyor
               </small>
             </span>
             <Button
@@ -458,9 +469,9 @@ export function Overview() {
             <Clock size={15} />
           </div>
           <div className="b-kpi-value">
-            <NumberValue value={d.onTimePercent} percent />
+            <CountUpNumber value={d.onTimePercent} percent />
             <span className="badge">
-              +<NumberValue value={d.onTimeChange} />%
+              +<CountUpNumber value={d.onTimeChange} />%
             </span>
           </div>
           <p className="subtitle">geçen aya göre</p>

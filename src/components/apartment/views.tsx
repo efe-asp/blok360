@@ -25,7 +25,8 @@ import {
   ticketStatuses,
 } from "@/services/apartment-demo";
 import { useApartment } from "./context";
-import { Panel, NumberValue } from "./animation";
+import { Panel, CountUpNumber, Entrance, EntranceGroup, AnimatedRow } from "./animation";
+import { FinanceChart } from "./finance-chart";
 import { Overview, BuildingCalendar, TaskList } from "./dashboard";
 import { RecordForm } from "./forms";
 import { viewTitles, type ApartmentView } from "./navigation";
@@ -40,14 +41,26 @@ function PageTitle({
 }) {
   const s = useApartment();
   return (
-    <div className="page-title">
+    <Entrance className="page-title">
       <div>
         <p className="b-eyebrow">{s.data.summary.buildingName.toLocaleUpperCase("tr-TR")}</p>
         <h1>{viewTitles[view]}</h1>
         <p className="subtitle">
-          {s.role === "Admin"
-            ? "Yönetici çalışma alanı"
-            : `Daire ${s.data.apartments.find((a) => a.id === (s.user?.profile.apartmentId ?? demoResidentApartmentId))?.number ?? "—"} · ${s.profile.displayName}`}
+          {s.role === "Admin" ? (
+            "Yönetici çalışma alanı"
+          ) : (
+            <>
+              Daire{" "}
+              <CountUpNumber
+                value={
+                  s.data.apartments.find(
+                    (a) => a.id === (s.user?.profile.apartmentId ?? demoResidentApartmentId),
+                  )?.number ?? 0
+                }
+              />{" "}
+              · {s.profile.displayName}
+            </>
+          )}
         </p>
       </div>
       {action && (
@@ -62,7 +75,7 @@ function PageTitle({
           {label}
         </Button>
       )}
-    </div>
+    </Entrance>
   );
 }
 function SearchInput({
@@ -108,7 +121,7 @@ function Records({ residents = false }: { residents?: boolean }) {
         action={residents ? "resident" : "apartment"}
         label={residents ? "Sakin Ekle" : "Daire Ekle"}
       />
-      <div className="b-mini-stats">
+      <EntranceGroup className="b-mini-stats">
         {[
           { title: "Toplam daire", value: s.data.apartments.length, icon: Building2 },
           { title: "Kayıtlı sakin", value: s.data.residents.length, icon: Users },
@@ -118,16 +131,16 @@ function Records({ residents = false }: { residents?: boolean }) {
             icon: Wallet,
           },
         ].map((metric) => (
-          <div key={metric.title}>
+          <Entrance key={metric.title}>
             <metric.icon />
             <span>{metric.title}</span>
             <strong>
-              <NumberValue value={metric.value} />
+              <CountUpNumber value={metric.value} />
             </strong>
-          </div>
+          </Entrance>
         ))}
-      </div>
-      <div className="content-toolbar">
+      </EntranceGroup>
+      <Entrance className="content-toolbar">
         <div className="segmented">
           {["Tümü", "Borçlu", "Boş"].map((f) => (
             <Button
@@ -141,8 +154,8 @@ function Records({ residents = false }: { residents?: boolean }) {
           ))}
         </div>
         <SearchInput value={query} change={setQuery} placeholder="Daire veya sakin ara" />
-      </div>
-      <div className="b-table-wrap">
+      </Entrance>
+      <Entrance className="b-table-wrap">
         <table className="b-table">
           <thead>
             <tr>
@@ -155,19 +168,39 @@ function Records({ residents = false }: { residents?: boolean }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((a) => {
+            {rows.map((a, index) => {
               const r = s.data.residents.find((r) => r.apartmentId === a.id);
               const debt = balanceDue(a.id, s.data);
               return (
-                <tr key={a.id}>
+                <AnimatedRow key={a.id} index={index}>
                   <td>
                     <div className="person-cell">
                       <span className="avatar avatar-gold">
-                        {residents ? r?.fullName.slice(0, 2).toLocaleUpperCase("tr-TR") : a.number}
+                        {residents ? (
+                          r?.fullName.slice(0, 2).toLocaleUpperCase("tr-TR")
+                        ) : (
+                          <CountUpNumber value={a.number} />
+                        )}
                       </span>
                       <span>
-                        <strong>{residents ? r?.fullName : `Daire ${a.number}`}</strong>
-                        <small>{residents ? `Daire ${a.number}` : "Güneş Apartmanı"}</small>
+                        <strong>
+                          {residents ? (
+                            r?.fullName
+                          ) : (
+                            <>
+                              Daire <CountUpNumber value={a.number} />
+                            </>
+                          )}
+                        </strong>
+                        <small>
+                          {residents ? (
+                            <>
+                              Daire <CountUpNumber value={a.number} />
+                            </>
+                          ) : (
+                            "Güneş Apartmanı"
+                          )}
+                        </small>
                       </span>
                     </div>
                   </td>
@@ -182,11 +215,17 @@ function Records({ residents = false }: { residents?: boolean }) {
                     )}
                   </td>
                   <td>
-                    {residents
-                      ? r?.type === "Owner"
-                        ? "Ev sahibi"
-                        : "Kiracı"
-                      : `${a.floor}. kat · ${a.area} m²`}
+                    {residents ? (
+                      r?.type === "Owner" ? (
+                        "Ev sahibi"
+                      ) : (
+                        "Kiracı"
+                      )
+                    ) : (
+                      <>
+                        <CountUpNumber value={a.floor} />. kat · <CountUpNumber value={a.area} /> m²
+                      </>
+                    )}
                   </td>
                   <td>
                     <span className={`badge ${debt === 0 ? "b-neutral-badge" : ""}`}>
@@ -195,7 +234,7 @@ function Records({ residents = false }: { residents?: boolean }) {
                   </td>
                   <td>
                     <strong>
-                      <NumberValue value={debt} money />
+                      <CountUpNumber value={debt} money />
                     </strong>
                   </td>
                   <td>
@@ -213,13 +252,13 @@ function Records({ residents = false }: { residents?: boolean }) {
                       <ArrowUpRight />
                     </Button>
                   </td>
-                </tr>
+                </AnimatedRow>
               );
             })}
           </tbody>
         </table>
         {rows.length === 0 && <div className="empty-state">Kayıt bulunamadı.</div>}
-      </div>
+      </Entrance>
     </>
   );
 }
@@ -237,7 +276,7 @@ function Finance() {
   return (
     <>
       <PageTitle view="finance" action="quick" label="İşlem Ekle" />
-      <div className="b-finance-stats">
+      <EntranceGroup className="b-finance-stats">
         {[
           { title: "Net Kasa Bakiyesi", value: s.data.summary.cashBalance, dark: true },
           { title: "Aylık Aidat Tahsilatı", value: s.data.summary.monthlyCollection, dark: false },
@@ -250,13 +289,14 @@ function Finance() {
           <Panel key={m.title} className={m.dark ? "dark-card" : ""} index={i}>
             <p>{m.title}</p>
             <div className="b-kpi-value">
-              <NumberValue value={m.value} money />
+              <CountUpNumber value={m.value} money />
             </div>
             <p className="subtitle">Aralık 2026</p>
           </Panel>
         ))}
-      </div>
-      <div className="content-toolbar">
+      </EntranceGroup>
+      <FinanceChart />
+      <Entrance className="content-toolbar">
         <div className="segmented">
           {["İşlemler", "Aidatlar"].map((t) => (
             <Button
@@ -281,8 +321,8 @@ function Finance() {
             ))}
           </select>
         )}
-      </div>
-      <div className="b-table-wrap">
+      </Entrance>
+      <Entrance className="b-table-wrap">
         <table className="b-table">
           <thead>
             <tr>
@@ -298,18 +338,23 @@ function Finance() {
             {tab === "Aidatlar"
               ? s.data.dues
                   .filter((d) => d.paidAmount < d.amount)
-                  .map((d) => (
-                    <tr key={d.id}>
+                  .map((d, index) => (
+                    <AnimatedRow key={d.id} index={index}>
                       <td>
                         <strong>
-                          Daire {s.data.apartments.find((a) => a.id === d.apartmentId)?.number}
+                          Daire{" "}
+                          <CountUpNumber
+                            value={
+                              s.data.apartments.find((a) => a.id === d.apartmentId)?.number ?? 0
+                            }
+                          />
                         </strong>
                         <small className="b-cell-sub">{d.period}</small>
                       </td>
                       <td>{dateLabel(d.dueDate)}</td>
                       <td>Aidat</td>
                       <td>
-                        <NumberValue value={d.amount - d.paidAmount} money />
+                        <CountUpNumber value={d.amount - d.paidAmount} money />
                       </td>
                       <td>
                         <span className="badge">Ödeme bekliyor</span>
@@ -326,16 +371,25 @@ function Finance() {
                           Tahsil Et
                         </Button>
                       </td>
-                    </tr>
+                    </AnimatedRow>
                   ))
-              : [...rows].reverse().map((t) => (
-                  <tr key={t.id}>
+              : [...rows].reverse().map((t, index) => (
+                  <AnimatedRow key={t.id} index={index}>
                     <td>
                       <strong>{t.title}</strong>
                       <small className="b-cell-sub">
-                        {t.apartmentId
-                          ? `Daire ${s.data.apartments.find((a) => a.id === t.apartmentId)?.number}`
-                          : "Ortak alan"}
+                        {t.apartmentId ? (
+                          <>
+                            Daire{" "}
+                            <CountUpNumber
+                              value={
+                                s.data.apartments.find((a) => a.id === t.apartmentId)?.number ?? 0
+                              }
+                            />
+                          </>
+                        ) : (
+                          "Ortak alan"
+                        )}
                       </small>
                     </td>
                     <td>{dateLabel(t.date)}</td>
@@ -349,7 +403,7 @@ function Finance() {
                     <td>
                       <strong>
                         {t.type === "Expense" ? "−" : "+"}
-                        <NumberValue value={t.amount} money />
+                        <CountUpNumber value={t.amount} money />
                       </strong>
                     </td>
                     <td>
@@ -370,14 +424,14 @@ function Finance() {
                         </Button>
                       )}
                     </td>
-                  </tr>
+                  </AnimatedRow>
                 ))}
           </tbody>
         </table>
         {tab === "İşlemler" && rows.length === 0 && (
           <div className="empty-state">İşlem bulunamadı.</div>
         )}
-      </div>
+      </Entrance>
     </>
   );
 }
@@ -397,7 +451,7 @@ function Tickets({ own = false }: { own?: boolean }) {
   return (
     <>
       <PageTitle view={own ? "request" : "tickets"} action="ticket" label="Arıza Kaydı Aç" />
-      <div className="content-toolbar">
+      <Entrance className="content-toolbar">
         <div className="segmented">
           {["Aktif", "Çözüldü", "Tümü"].map((f) => (
             <Button
@@ -411,10 +465,10 @@ function Tickets({ own = false }: { own?: boolean }) {
           ))}
         </div>
         <SearchInput value={query} change={setQuery} placeholder="Talep ara" />
-      </div>
-      <div className="b-ticket-list">
+      </Entrance>
+      <EntranceGroup className="b-ticket-list" list>
         {rows.map((t, i) => (
-          <Panel key={t.id} index={i}>
+          <Panel key={t.id} index={i} list>
             <div className="card-heading">
               <span className="b-ticket-icon">
                 <Wrench />
@@ -423,7 +477,11 @@ function Tickets({ own = false }: { own?: boolean }) {
             </div>
             <h3>{t.title}</h3>
             <p className="subtitle">
-              Daire {s.data.apartments.find((a) => a.id === t.apartmentId)?.number} · {t.category}
+              Daire{" "}
+              <CountUpNumber
+                value={s.data.apartments.find((a) => a.id === t.apartmentId)?.number ?? 0}
+              />{" "}
+              · {t.category}
             </p>
             <p className="b-ticket-description">{t.description}</p>
             <div className="card-footer">
@@ -444,7 +502,7 @@ function Tickets({ own = false }: { own?: boolean }) {
             </div>
           </Panel>
         ))}
-      </div>
+      </EntranceGroup>
       {rows.length === 0 && <div className="empty-state">Bu görünümde talep yok.</div>}
     </>
   );
@@ -452,7 +510,7 @@ function Tickets({ own = false }: { own?: boolean }) {
 function Announcements({ admin = false }: { admin?: boolean }) {
   const s = useApartment();
   return (
-    <div className="b-announcements">
+    <EntranceGroup className="b-announcements">
       {[...s.data.announcements].reverse().map((a, i) => (
         <Panel index={i} key={a.id}>
           <div className="card-heading">
@@ -483,7 +541,7 @@ function Announcements({ admin = false }: { admin?: boolean }) {
         </Panel>
       ))}
       {s.data.announcements.length === 0 && <div className="empty-state">Henüz duyuru yok.</div>}
-    </div>
+    </EntranceGroup>
   );
 }
 function ResidentHome() {
@@ -494,24 +552,25 @@ function ResidentHome() {
   return (
     <>
       <PageTitle view="home" />
-      <div className="b-resident-summary">
+      <EntranceGroup className="b-resident-summary">
         <Panel className="dark-card">
           <Building2 />
           <p className="subtitle">{s.data.summary.buildingName}</p>
           <div className="b-kpi-value">
-            Daire <NumberValue value={apartment?.number ?? 0} />
+            Daire <CountUpNumber value={apartment?.number ?? 0} />
           </div>
           <span>
-            {apartment?.floor}. kat · {apartment?.area} m²
+            <CountUpNumber value={apartment?.floor ?? 0} />. kat ·{" "}
+            <CountUpNumber value={apartment?.area ?? 0} /> m²
           </span>
         </Panel>
         <Panel index={1}>
           <p>Toplam Borcum</p>
           <div className="b-kpi-value">
-            <NumberValue value={debt} money />
+            <CountUpNumber value={debt} money />
           </div>
           <p className="subtitle">
-            Aylık aidat · <NumberValue value={s.data.summary.monthlyDue} money />
+            Aylık aidat · <CountUpNumber value={s.data.summary.monthlyDue} money />
           </p>
           <Button asChild variant="pill" className="b-margin-top">
             <Link to="/odeme-bildirimi">
@@ -523,7 +582,7 @@ function ResidentHome() {
         <Panel index={2}>
           <p>Açık Taleplerim</p>
           <div className="b-kpi-value">
-            <NumberValue
+            <CountUpNumber
               value={
                 s.data.tickets.filter((t) => t.apartmentId === ownId && t.status !== "Resolved")
                   .length
@@ -537,9 +596,9 @@ function ResidentHome() {
             </Link>
           </Button>
         </Panel>
-      </div>
+      </EntranceGroup>
       <h2 className="b-section-heading">Aidat Dökümü</h2>
-      <div className="b-table-wrap">
+      <Entrance className="b-table-wrap">
         <table className="b-table">
           <thead>
             <tr>
@@ -553,26 +612,26 @@ function ResidentHome() {
           <tbody>
             {s.data.dues
               .filter((d) => d.apartmentId === ownId)
-              .map((d) => (
-                <tr key={d.id}>
+              .map((d, index) => (
+                <AnimatedRow key={d.id} index={index}>
                   <td>{d.period}</td>
                   <td>{dateLabel(d.dueDate)}</td>
                   <td>
-                    <NumberValue value={d.amount} money />
+                    <CountUpNumber value={d.amount} money />
                   </td>
                   <td>
-                    <NumberValue value={d.paidAmount} money />
+                    <CountUpNumber value={d.paidAmount} money />
                   </td>
                   <td>
                     <span className="badge">
-                      <NumberValue value={d.amount - d.paidAmount} money />
+                      <CountUpNumber value={d.amount - d.paidAmount} money />
                     </span>
                   </td>
-                </tr>
+                </AnimatedRow>
               ))}
           </tbody>
         </table>
-      </div>
+      </Entrance>
       <h2 className="b-section-heading">Bina Duyuruları</h2>
       <Announcements />
     </>
@@ -584,17 +643,17 @@ function Payment() {
   return (
     <>
       <PageTitle view="payment" />
-      <div className="b-payment-layout">
-        <section className="b-form-section">
+      <EntranceGroup className="b-payment-layout">
+        <Entrance className="b-form-section">
           <h2>Ödeme bilgileri</h2>
           <RecordForm kind="payment" inline />
-        </section>
-        <section>
+        </Entrance>
+        <Entrance>
           <div className="b-payment-balance">
             <Wallet />
             <span>Kalan Borcum</span>
             <strong>
-              <NumberValue value={balanceDue(ownId, s.data)} money />
+              <CountUpNumber value={balanceDue(ownId, s.data)} money />
             </strong>
           </div>
           <h2 className="b-section-heading">Bildirimlerim</h2>
@@ -604,7 +663,7 @@ function Payment() {
                 t.apartmentId === ownId && (t.type === "PaymentNotice" || t.type === "Collection"),
             )
             .map((t) => (
-              <div className="b-simple-row" key={t.id}>
+              <Entrance className="b-simple-row" key={t.id}>
                 <span>
                   {t.title}
                   <small className="b-cell-sub">
@@ -612,12 +671,12 @@ function Payment() {
                   </small>
                 </span>
                 <strong>
-                  <NumberValue value={t.amount} money />
+                  <CountUpNumber value={t.amount} money />
                 </strong>
-              </div>
+              </Entrance>
             ))}
-        </section>
-      </div>
+        </Entrance>
+      </EntranceGroup>
     </>
   );
 }
@@ -638,8 +697,8 @@ function Settings() {
   return (
     <>
       <PageTitle view="settings" />
-      <div className="b-settings">
-        <section>
+      <EntranceGroup className="b-settings">
+        <Entrance>
           <h2>Görünüm</h2>
           <div className="setting-row">
             <span>Cam Vurgu Rengi</span>
@@ -663,7 +722,10 @@ function Settings() {
           </div>
           <label className="setting-row">
             <span>
-              Görünüm Yoğunluğu <strong>{zoom}%</strong>
+              Görünüm Yoğunluğu{" "}
+              <strong>
+                <CountUpNumber value={zoom} percent />
+              </strong>
             </span>
             <input
               aria-label="Görünüm yoğunluğu"
@@ -692,8 +754,8 @@ function Settings() {
             <RotateCcw />
             Açılışı Tekrarla
           </Button>
-        </section>
-        <section>
+        </Entrance>
+        <Entrance>
           <h2>Hesabım</h2>
           <div className="setting-row">
             <span>Profil</span>
@@ -733,8 +795,8 @@ function Settings() {
               )}
             </>
           )}
-        </section>
-      </div>
+        </Entrance>
+      </EntranceGroup>
     </>
   );
 }
@@ -772,7 +834,7 @@ export function ApartmentPage({ view }: { view: ApartmentView }) {
       return (
         <>
           <PageTitle view={view} action="announcement" label="Duyuru Yayınla" />
-          <section className="b-calendar-section">
+          <Entrance className="b-calendar-section">
             <div className="card-heading">
               <h2>Haftalık Plan</h2>
               <Button variant="glass" size="sm" onClick={() => s.setModal("event")}>
@@ -781,7 +843,7 @@ export function ApartmentPage({ view }: { view: ApartmentView }) {
               </Button>
             </div>
             <BuildingCalendar />
-          </section>
+          </Entrance>
           <h2 className="b-section-heading">Duyurular</h2>
           <Announcements admin />
         </>

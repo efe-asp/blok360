@@ -22,6 +22,7 @@ import { signOut } from "@/services/auth";
 import { useApartment } from "./context";
 import { adminNav, residentNav } from "./navigation";
 import { ApartmentModal } from "./forms";
+import { PageTransition, CountUpNumber } from "./animation";
 export function ApartmentWorkspace({ children }: { children: ReactNode }) {
   const s = useApartment();
   const location = useLocation();
@@ -104,10 +105,14 @@ export function ApartmentWorkspace({ children }: { children: ReactNode }) {
                   <Link to={item.path} onClick={() => s.setEpoch((v) => v + 1)}>
                     {item.label}
                     {item.path === "/talepler" && (
-                      <span className="badge nav-badge">{openTickets}</span>
+                      <span className="badge nav-badge">
+                        <CountUpNumber key={`${s.role}-${s.epoch}`} value={openTickets} />
+                      </span>
                     )}
                     {item.path === "/gorevler" && (
-                      <span className="badge nav-badge">{s.data.tasks.length}</span>
+                      <span className="badge nav-badge">
+                        <CountUpNumber key={`${s.role}-${s.epoch}`} value={s.data.tasks.length} />
+                      </span>
                     )}
                   </Link>
                 </Button>
@@ -119,7 +124,7 @@ export function ApartmentWorkspace({ children }: { children: ReactNode }) {
                 variant={location.pathname === "/settings" ? "pill" : "glass"}
                 className="setting-button"
               >
-                <Link to="/settings">
+                <Link to="/settings" onClick={() => s.setEpoch((v) => v + 1)}>
                   <Settings />
                   <span>Ayarlar</span>
                 </Link>
@@ -160,7 +165,12 @@ export function ApartmentWorkspace({ children }: { children: ReactNode }) {
             </span>
           </div>
           <AnimatePresence mode="wait">
-            <div key={`${location.pathname}-${s.role}-${s.epoch}`}>{children}</div>
+            <PageTransition
+              key={`${location.pathname}-${s.role}-${s.epoch}`}
+              activeTab={`${location.pathname}-${s.role}-${s.epoch}`}
+            >
+              {children}
+            </PageTransition>
           </AnimatePresence>
           {menu && (
             <>
@@ -229,7 +239,7 @@ export function ApartmentWorkspace({ children }: { children: ReactNode }) {
                       Açılışı Tekrarla
                     </Button>
                     <Button asChild variant="nav" className="popup-button">
-                      <Link to="/settings">
+                      <Link to="/settings" onClick={() => s.setEpoch((v) => v + 1)}>
                         <Settings />
                         Ayarlar
                       </Link>

@@ -64,8 +64,8 @@ describe("Blok360 requested initial summary", () => {
   it("has 1600 due for Selin Demir in apartment 19", () => {
     expect(balanceDue("apt-19", createDemoData())).toBe(1600);
   });
-  it("uses a 1.2 second count-up", () => {
-    expect(COUNT_DURATION).toBe(1.2);
+  it("uses a 1.1 second count-up", () => {
+    expect(COUNT_DURATION).toBe(1.1);
   });
   it("staggers content by 50 milliseconds", () => {
     expect(STAGGER_DELAY).toBe(0.05);
