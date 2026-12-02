@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
-- Keep CRM views in shared browser-safe components with individual TanStack content routes; navigation preserves the workspace shell and replays view entrance animations.
+- Keep apartment views in shared browser-safe components with individual TanStack content routes; navigation preserves the workspace shell and replays view entrance animations.
 - Keep this reference recreation session-only and client-side; do not imply that demo actions are persisted or connected to external services.
 - Define glass surfaces, chart colors and motion styling in the global semantic design system.
+- Keep domain DTOs in src/types/apartment.ts and Axios operations in src/services/api.ts; the session-only external store supplies offline CRUD without pretending to persist data.
+- The external ASP.NET API owns authentication, profile persistence and authorization; never treat the demo view switch as a JWT role, and never send fake tokens or fall back to demo after authenticated errors.
+- Authenticated resident reads use a server-scoped resident workspace endpoint rather than fetching management data and filtering it in the browser.

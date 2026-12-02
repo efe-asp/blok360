@@ -1,6 +1,8 @@
-# CodeXR -> Apartman Yönetim Sistemi
-- [x] Build reference-matched glass dashboard and animated charts.
-- [x] Implement navigation, search, alerts, profile, deal/task forms and reference views.
-- [x] Verify interactions and layout; commit changes.
-- [x] Replace background with apartment-themed photo (golden-hour building facade).
-- [ ] Convert CRM views into apartment management modules (user drives the order).
+# Blok360
+- [x] Preserve liquid glass styling; restore requested living-room background and staged animations.
+- [x] Implement management overview, apartments, residents, dues/cash, tickets, calendar/announcements and tasks.
+- [x] Implement resident views, login and profile view switch.
+- [x] Add user profile DTO and external ASP.NET authentication/profile adapters.
+- [x] Add typed centralized Axios API with session-only offline CRUD fallback and tests.
+- [x] Verify desktop/mobile flows and save changes.
+- [ ] Verify real accounts/profile persistence against ASP.NET API (blocked: backend not supplied).

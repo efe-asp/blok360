@@ -12,7 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Workspace } from "@/components/crm/workspace";
+import { ApartmentProvider } from "@/components/apartment/context";
+import { ApartmentWorkspace } from "@/components/apartment/workspace";
 
 function NotFoundComponent() {
   return (
@@ -82,13 +83,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CodeXR · CRM Workspace" },
-      { name: "description", content: "CodeXR sales workspace for deals, contacts and revenue." },
+      { title: "Blok360 · Apartman ve Site Yönetimi" },
+      {
+        name: "description",
+        content: "Blok360 ile apartmanınızın dairelerini, aidatlarını ve taleplerini yönetin.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "CodeXR · CRM Workspace" },
+      { property: "og:title", content: "Blok360 · Apartman ve Site Yönetimi" },
       {
         property: "og:description",
-        content: "Your deals, conversations and revenue in one CodeXR workspace.",
+        content: "Daireler, aidatlar ve bina duyuruları Blok360 çalışma alanında.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -114,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <head>
         <HeadContent />
       </head>
@@ -132,9 +136,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Workspace>
-        <Outlet />
-      </Workspace>
+      <ApartmentProvider>
+        <ApartmentWorkspace>
+          <Outlet />
+        </ApartmentWorkspace>
+      </ApartmentProvider>
     </QueryClientProvider>
   );
 }

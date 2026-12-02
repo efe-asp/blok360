@@ -11,15 +11,26 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountsRouteImport } from './routes/accounts'
+import { Route as AidatKasaRouteImport } from './routes/aidat-kasa'
 import { Route as AppsRouteImport } from './routes/apps'
+import { Route as ArizaKaydiRouteImport } from './routes/ariza-kaydi'
 import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as DairelerRouteImport } from './routes/daireler'
+import { Route as DairemRouteImport } from './routes/dairem'
+import { Route as DuyurularRouteImport } from './routes/duyurular'
+import { Route as GirisRouteImport } from './routes/giris'
+import { Route as GorevlerRouteImport } from './routes/gorevler'
 import { Route as InboxRouteImport } from './routes/inbox'
 import { Route as LeadsRouteImport } from './routes/leads'
+import { Route as OdemeBildirimiRouteImport } from './routes/odeme-bildirimi'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RevenueRouteImport } from './routes/revenue'
+import { Route as SakinlerRouteImport } from './routes/sakinler'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TakvimDuyuruRouteImport } from './routes/takvim-duyuru'
+import { Route as TaleplerRouteImport } from './routes/talepler'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TeamRouteImport } from './routes/team'
 
@@ -33,9 +44,19 @@ const AccountsRoute = AccountsRouteImport.update({
   path: '/accounts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AidatKasaRoute = AidatKasaRouteImport.update({
+  id: '/aidat-kasa',
+  path: '/aidat-kasa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppsRoute = AppsRouteImport.update({
   id: '/apps',
   path: '/apps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArizaKaydiRoute = ArizaKaydiRouteImport.update({
+  id: '/ariza-kaydi',
+  path: '/ariza-kaydi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarRoute = CalendarRouteImport.update({
@@ -48,6 +69,31 @@ const ContactsRoute = ContactsRouteImport.update({
   path: '/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DairelerRoute = DairelerRouteImport.update({
+  id: '/daireler',
+  path: '/daireler',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DairemRoute = DairemRouteImport.update({
+  id: '/dairem',
+  path: '/dairem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuyurularRoute = DuyurularRouteImport.update({
+  id: '/duyurular',
+  path: '/duyurular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GirisRoute = GirisRouteImport.update({
+  id: '/giris',
+  path: '/giris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GorevlerRoute = GorevlerRouteImport.update({
+  id: '/gorevler',
+  path: '/gorevler',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InboxRoute = InboxRouteImport.update({
   id: '/inbox',
   path: '/inbox',
@@ -56,6 +102,11 @@ const InboxRoute = InboxRouteImport.update({
 const LeadsRoute = LeadsRouteImport.update({
   id: '/leads',
   path: '/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OdemeBildirimiRoute = OdemeBildirimiRouteImport.update({
+  id: '/odeme-bildirimi',
+  path: '/odeme-bildirimi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PipelineRoute = PipelineRouteImport.update({
@@ -73,9 +124,24 @@ const RevenueRoute = RevenueRouteImport.update({
   path: '/revenue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SakinlerRoute = SakinlerRouteImport.update({
+  id: '/sakinler',
+  path: '/sakinler',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TakvimDuyuruRoute = TakvimDuyuruRouteImport.update({
+  id: '/takvim-duyuru',
+  path: '/takvim-duyuru',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaleplerRoute = TaleplerRouteImport.update({
+  id: '/talepler',
+  path: '/talepler',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TasksRoute = TasksRouteImport.update({
@@ -92,30 +158,52 @@ const TeamRoute = TeamRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accounts': typeof AccountsRoute
+  '/aidat-kasa': typeof AidatKasaRoute
   '/apps': typeof AppsRoute
+  '/ariza-kaydi': typeof ArizaKaydiRoute
   '/calendar': typeof CalendarRoute
   '/contacts': typeof ContactsRoute
+  '/daireler': typeof DairelerRoute
+  '/dairem': typeof DairemRoute
+  '/duyurular': typeof DuyurularRoute
+  '/giris': typeof GirisRoute
+  '/gorevler': typeof GorevlerRoute
   '/inbox': typeof InboxRoute
   '/leads': typeof LeadsRoute
+  '/odeme-bildirimi': typeof OdemeBildirimiRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
   '/revenue': typeof RevenueRoute
+  '/sakinler': typeof SakinlerRoute
   '/settings': typeof SettingsRoute
+  '/takvim-duyuru': typeof TakvimDuyuruRoute
+  '/talepler': typeof TaleplerRoute
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accounts': typeof AccountsRoute
+  '/aidat-kasa': typeof AidatKasaRoute
   '/apps': typeof AppsRoute
+  '/ariza-kaydi': typeof ArizaKaydiRoute
   '/calendar': typeof CalendarRoute
   '/contacts': typeof ContactsRoute
+  '/daireler': typeof DairelerRoute
+  '/dairem': typeof DairemRoute
+  '/duyurular': typeof DuyurularRoute
+  '/giris': typeof GirisRoute
+  '/gorevler': typeof GorevlerRoute
   '/inbox': typeof InboxRoute
   '/leads': typeof LeadsRoute
+  '/odeme-bildirimi': typeof OdemeBildirimiRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
   '/revenue': typeof RevenueRoute
+  '/sakinler': typeof SakinlerRoute
   '/settings': typeof SettingsRoute
+  '/takvim-duyuru': typeof TakvimDuyuruRoute
+  '/talepler': typeof TaleplerRoute
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
 }
@@ -123,15 +211,26 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/accounts': typeof AccountsRoute
+  '/aidat-kasa': typeof AidatKasaRoute
   '/apps': typeof AppsRoute
+  '/ariza-kaydi': typeof ArizaKaydiRoute
   '/calendar': typeof CalendarRoute
   '/contacts': typeof ContactsRoute
+  '/daireler': typeof DairelerRoute
+  '/dairem': typeof DairemRoute
+  '/duyurular': typeof DuyurularRoute
+  '/giris': typeof GirisRoute
+  '/gorevler': typeof GorevlerRoute
   '/inbox': typeof InboxRoute
   '/leads': typeof LeadsRoute
+  '/odeme-bildirimi': typeof OdemeBildirimiRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
   '/revenue': typeof RevenueRoute
+  '/sakinler': typeof SakinlerRoute
   '/settings': typeof SettingsRoute
+  '/takvim-duyuru': typeof TakvimDuyuruRoute
+  '/talepler': typeof TaleplerRoute
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
 }
@@ -140,45 +239,78 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/accounts'
+    | '/aidat-kasa'
     | '/apps'
+    | '/ariza-kaydi'
     | '/calendar'
     | '/contacts'
+    | '/daireler'
+    | '/dairem'
+    | '/duyurular'
+    | '/giris'
+    | '/gorevler'
     | '/inbox'
     | '/leads'
+    | '/odeme-bildirimi'
     | '/pipeline'
     | '/reports'
     | '/revenue'
+    | '/sakinler'
     | '/settings'
+    | '/takvim-duyuru'
+    | '/talepler'
     | '/tasks'
     | '/team'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/accounts'
+    | '/aidat-kasa'
     | '/apps'
+    | '/ariza-kaydi'
     | '/calendar'
     | '/contacts'
+    | '/daireler'
+    | '/dairem'
+    | '/duyurular'
+    | '/giris'
+    | '/gorevler'
     | '/inbox'
     | '/leads'
+    | '/odeme-bildirimi'
     | '/pipeline'
     | '/reports'
     | '/revenue'
+    | '/sakinler'
     | '/settings'
+    | '/takvim-duyuru'
+    | '/talepler'
     | '/tasks'
     | '/team'
   id:
     | '__root__'
     | '/'
     | '/accounts'
+    | '/aidat-kasa'
     | '/apps'
+    | '/ariza-kaydi'
     | '/calendar'
     | '/contacts'
+    | '/daireler'
+    | '/dairem'
+    | '/duyurular'
+    | '/giris'
+    | '/gorevler'
     | '/inbox'
     | '/leads'
+    | '/odeme-bildirimi'
     | '/pipeline'
     | '/reports'
     | '/revenue'
+    | '/sakinler'
     | '/settings'
+    | '/takvim-duyuru'
+    | '/talepler'
     | '/tasks'
     | '/team'
   fileRoutesById: FileRoutesById
@@ -186,15 +318,26 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountsRoute: typeof AccountsRoute
+  AidatKasaRoute: typeof AidatKasaRoute
   AppsRoute: typeof AppsRoute
+  ArizaKaydiRoute: typeof ArizaKaydiRoute
   CalendarRoute: typeof CalendarRoute
   ContactsRoute: typeof ContactsRoute
+  DairelerRoute: typeof DairelerRoute
+  DairemRoute: typeof DairemRoute
+  DuyurularRoute: typeof DuyurularRoute
+  GirisRoute: typeof GirisRoute
+  GorevlerRoute: typeof GorevlerRoute
   InboxRoute: typeof InboxRoute
   LeadsRoute: typeof LeadsRoute
+  OdemeBildirimiRoute: typeof OdemeBildirimiRoute
   PipelineRoute: typeof PipelineRoute
   ReportsRoute: typeof ReportsRoute
   RevenueRoute: typeof RevenueRoute
+  SakinlerRoute: typeof SakinlerRoute
   SettingsRoute: typeof SettingsRoute
+  TakvimDuyuruRoute: typeof TakvimDuyuruRoute
+  TaleplerRoute: typeof TaleplerRoute
   TasksRoute: typeof TasksRoute
   TeamRoute: typeof TeamRoute
 }
@@ -215,11 +358,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aidat-kasa': {
+      id: '/aidat-kasa'
+      path: '/aidat-kasa'
+      fullPath: '/aidat-kasa'
+      preLoaderRoute: typeof AidatKasaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/apps': {
       id: '/apps'
       path: '/apps'
       fullPath: '/apps'
       preLoaderRoute: typeof AppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ariza-kaydi': {
+      id: '/ariza-kaydi'
+      path: '/ariza-kaydi'
+      fullPath: '/ariza-kaydi'
+      preLoaderRoute: typeof ArizaKaydiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calendar': {
@@ -236,6 +393,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/daireler': {
+      id: '/daireler'
+      path: '/daireler'
+      fullPath: '/daireler'
+      preLoaderRoute: typeof DairelerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dairem': {
+      id: '/dairem'
+      path: '/dairem'
+      fullPath: '/dairem'
+      preLoaderRoute: typeof DairemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duyurular': {
+      id: '/duyurular'
+      path: '/duyurular'
+      fullPath: '/duyurular'
+      preLoaderRoute: typeof DuyurularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/giris': {
+      id: '/giris'
+      path: '/giris'
+      fullPath: '/giris'
+      preLoaderRoute: typeof GirisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gorevler': {
+      id: '/gorevler'
+      path: '/gorevler'
+      fullPath: '/gorevler'
+      preLoaderRoute: typeof GorevlerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/inbox': {
       id: '/inbox'
       path: '/inbox'
@@ -248,6 +440,13 @@ declare module '@tanstack/react-router' {
       path: '/leads'
       fullPath: '/leads'
       preLoaderRoute: typeof LeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/odeme-bildirimi': {
+      id: '/odeme-bildirimi'
+      path: '/odeme-bildirimi'
+      fullPath: '/odeme-bildirimi'
+      preLoaderRoute: typeof OdemeBildirimiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pipeline': {
@@ -271,11 +470,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RevenueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sakinler': {
+      id: '/sakinler'
+      path: '/sakinler'
+      fullPath: '/sakinler'
+      preLoaderRoute: typeof SakinlerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/takvim-duyuru': {
+      id: '/takvim-duyuru'
+      path: '/takvim-duyuru'
+      fullPath: '/takvim-duyuru'
+      preLoaderRoute: typeof TakvimDuyuruRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talepler': {
+      id: '/talepler'
+      path: '/talepler'
+      fullPath: '/talepler'
+      preLoaderRoute: typeof TaleplerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tasks': {
@@ -298,15 +518,26 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountsRoute: AccountsRoute,
+  AidatKasaRoute: AidatKasaRoute,
   AppsRoute: AppsRoute,
+  ArizaKaydiRoute: ArizaKaydiRoute,
   CalendarRoute: CalendarRoute,
   ContactsRoute: ContactsRoute,
+  DairelerRoute: DairelerRoute,
+  DairemRoute: DairemRoute,
+  DuyurularRoute: DuyurularRoute,
+  GirisRoute: GirisRoute,
+  GorevlerRoute: GorevlerRoute,
   InboxRoute: InboxRoute,
   LeadsRoute: LeadsRoute,
+  OdemeBildirimiRoute: OdemeBildirimiRoute,
   PipelineRoute: PipelineRoute,
   ReportsRoute: ReportsRoute,
   RevenueRoute: RevenueRoute,
+  SakinlerRoute: SakinlerRoute,
   SettingsRoute: SettingsRoute,
+  TakvimDuyuruRoute: TakvimDuyuruRoute,
+  TaleplerRoute: TaleplerRoute,
   TasksRoute: TasksRoute,
   TeamRoute: TeamRoute,
 }
