@@ -16,7 +16,7 @@ import {
   Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import room from "@/assets/living-room.asset.json";
+import building from "@/assets/apartment-building.png.asset.json";
 import { navigation, initialTasks, initialDeals, toggleTask, type View } from "./data";
 import { Dashboard } from "./dashboard";
 import { OtherView } from "./views";
@@ -108,7 +108,7 @@ export function Workspace({ children }: { children: ReactNode }) {
   return (
     <Context.Provider value={state}>
       <MotionConfig reducedMotion="user">
-        <img className="room-backdrop" src={room.url} alt="" />
+        <img className="room-backdrop" src={building.url} alt="" />
         <div className="room-shade" />
         <main className="workspace">
           <header className="workspace-header">
