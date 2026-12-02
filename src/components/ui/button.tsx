@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        glass: "bg-secondary text-foreground border border-border hover:bg-secondary/80",
+        pill: "bg-primary text-primary-foreground rounded-full hover:bg-primary/90",
+        nav: "text-foreground hover:bg-secondary/60",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

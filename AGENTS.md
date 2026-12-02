@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep CRM views in shared browser-safe components with individual TanStack content routes; navigation preserves the workspace shell and replays view entrance animations.
+- Keep this reference recreation session-only and client-side; do not imply that demo actions are persisted or connected to external services.
+- Define glass surfaces, chart colors and motion styling in the global semantic design system.
